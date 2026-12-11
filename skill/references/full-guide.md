@@ -23,17 +23,28 @@
 
 ---
 
-## 作为 AI 技能使用
+## 给 AI 助手用：三种接入方式
 
-除了当手册读，这个仓库也以 **Claude Code 技能**形式提供：
+内容只有一份，接入方式按工具选。**不要被工具绑死。**
 
+| 工具 | 用哪个文件 | 怎么接 |
+|---|---|---|
+| Codex / dsh / Cursor / Cline / Aider / 其他读 AGENTS.md 的 | `AGENTS.md` | 放到项目根目录，工具自动加载 |
+| Claude Code | `skill/` | 复制到 `~/.claude/skills/docx-handbook` |
+| 任意模型（手动） | `AGENTS.md` | 直接贴进系统提示或对话开头 |
+
+### 方式一：`AGENTS.md`（最通用）
+
+```bash
+curl -O https://raw.githubusercontent.com/gehuhu/docx-for-ai-agents/main/AGENTS.md
 ```
-skill/
-├── SKILL.md                    ← 触发条件 + 核心规则（约 3.5 KB）
-└── references/full-guide.md    ← 完整手册（约 14 KB，按需读取）
-```
 
-安装：
+放到你的项目根目录。Codex 等工具会自动读取；不自动读的，手动贴进对话也能用。
+
+`AGENTS.md` 约 4 KB，只保留「必须记住、否则会出错」的部分，控制在可接受
+的上下文成本内。
+
+### 方式二：Claude Code 技能
 
 ```bash
 git clone https://github.com/gehuhu/docx-for-ai-agents.git
@@ -41,15 +52,16 @@ mkdir -p ~/.claude/skills
 cp -r docx-for-ai-agents/skill ~/.claude/skills/docx-handbook
 ```
 
-装好后，只要提到 docx、Word 文档、排版、格式转换、.doc 打不开、报告、简历导出
-之类的词，技能会自动加载 `SKILL.md`；遇到 `SKILL.md` 解决不了的问题，AI 再
-去读 `references/full-guide.md`。
+提到 docx、Word 文档、排版、格式转换之类的词时，技能自动加载 `SKILL.md`；
+解决不了再读 `references/full-guide.md`。
 
-**为什么拆两层**：`SKILL.md` 每轮进上下文，必须短；细节放 `references/`，
-只在需要时读。这是技能设计的基本纪律——别把 14 KB 全塞进触发路径。
+拆两层的理由：`SKILL.md` 每轮进上下文，必须短；细节放 `references/`，
+只在需要时读。别把 14 KB 全塞进触发路径。
 
-> 其他 agent 框架如果没有 `skills/` 目录这一套，直接把 `SKILL.md` 的内容
-> 当作系统提示的一部分，或者按 `description` 里的触发词做路由即可。
+### 方式三：当成普通文档
+
+这份 `README.md` 本身就能直接喂给任何模型。没有加载机制的场景，
+整个文件丢进去也行——只是 token 会多花一些。
 
 ---
 
