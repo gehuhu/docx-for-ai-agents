@@ -7,6 +7,31 @@
 
 ---
 
+## 30 秒安装
+
+```bash
+curl -fsSL https://gcore.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/install.sh | bash
+```
+
+自动检测本机的 **dsh / Codex / Claude Code**，装到各自认识的位置。
+一个都没检测到，就把 `AGENTS.md` 放到当前目录。
+
+Windows PowerShell：
+
+```powershell
+irm https://gcore.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/install.ps1 | iex
+```
+
+装完不用配置、不用重启。之后让 AI 处理 `.docx`，规范会自动加载。
+
+> 脚本只下载两个纯文本文件（`AGENTS.md` 和技能文件），**不执行仓库里的任何代码**。
+> 不放心可以先看内容：
+> `curl -fsSL https://gcore.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/install.sh | less`
+
+手工安装见 [换设备：只需要这条链接](#换设备只需要这条链接)。
+
+---
+
 ## 为什么会有这份手册
 
 让 AI 生成一份 Word 文档，代码跑完、文件生成、没有任何报错——然后交上去出事。常见的是这几种：
@@ -29,7 +54,7 @@
 
 > **为什么用 jsDelivr 而不是 raw.githubusercontent.com**：后者在国内经常解析失败或被阻断。
 > jsDelivr 会缓存仓库内容，国内外都能访问，代价是同步有几小时延迟——
-> 改了仓库要等一下才生效。海外用户可以把 `cdn.jsdelivr.net/gh/...@main/...`
+> 改了仓库要等一下才生效。海外用户可以把 `gcore.jsdelivr.net/gh/...@main/...`
 > 换回 `raw.githubusercontent.com/.../main/...`，内容一样。
 
 ### dsh
@@ -39,7 +64,7 @@ dsh 的查找链是：`$DSH_HOME/AGENTS.md` → 项目根 → 当前工作目录
 
 ```bash
 mkdir -p ~/.dsh
-curl -o ~/.dsh/AGENTS.md https://cdn.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/AGENTS.md
+curl -o ~/.dsh/AGENTS.md https://gcore.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/AGENTS.md
 ```
 
 > 不想全局生效的话，把 `AGENTS.md` 放进某个项目的根目录即可，只对该项目起作用。
@@ -50,7 +75,7 @@ curl -o ~/.dsh/AGENTS.md https://cdn.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@m
 放进项目根目录，Codex 会自动加载：
 
 ```bash
-curl -O https://cdn.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/AGENTS.md
+curl -O https://gcore.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/AGENTS.md
 ```
 
 ### Claude Code
@@ -77,7 +102,7 @@ rm -rf /tmp/docx-guide
 ### 方式一：`AGENTS.md`（最通用）
 
 ```bash
-curl -O https://cdn.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/AGENTS.md
+curl -O https://gcore.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/AGENTS.md
 ```
 
 放到你的项目根目录。Codex 等工具会自动读取；不自动读的，手动贴进对话也能用。
