@@ -27,6 +27,11 @@
 
 新机器上什么都不用带，不用克隆整个仓库，一条命令即可。
 
+> **为什么用 jsDelivr 而不是 raw.githubusercontent.com**：后者在国内经常解析失败或被阻断。
+> jsDelivr 会缓存仓库内容，国内外都能访问，代价是同步有几小时延迟——
+> 改了仓库要等一下才生效。海外用户可以把 `cdn.jsdelivr.net/gh/...@main/...`
+> 换回 `raw.githubusercontent.com/.../main/...`，内容一样。
+
 ### dsh
 
 dsh 的查找链是：`$DSH_HOME/AGENTS.md` → 项目根 → 当前工作目录。
@@ -34,7 +39,7 @@ dsh 的查找链是：`$DSH_HOME/AGENTS.md` → 项目根 → 当前工作目录
 
 ```bash
 mkdir -p ~/.dsh
-curl -o ~/.dsh/AGENTS.md https://raw.githubusercontent.com/gehuhu/docx-for-ai-agents/main/AGENTS.md
+curl -o ~/.dsh/AGENTS.md https://cdn.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/AGENTS.md
 ```
 
 > 不想全局生效的话，把 `AGENTS.md` 放进某个项目的根目录即可，只对该项目起作用。
@@ -45,7 +50,7 @@ curl -o ~/.dsh/AGENTS.md https://raw.githubusercontent.com/gehuhu/docx-for-ai-ag
 放进项目根目录，Codex 会自动加载：
 
 ```bash
-curl -O https://raw.githubusercontent.com/gehuhu/docx-for-ai-agents/main/AGENTS.md
+curl -O https://cdn.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/AGENTS.md
 ```
 
 ### Claude Code
@@ -72,7 +77,7 @@ rm -rf /tmp/docx-guide
 ### 方式一：`AGENTS.md`（最通用）
 
 ```bash
-curl -O https://raw.githubusercontent.com/gehuhu/docx-for-ai-agents/main/AGENTS.md
+curl -O https://cdn.jsdelivr.net/gh/gehuhu/docx-for-ai-agents@main/AGENTS.md
 ```
 
 放到你的项目根目录。Codex 等工具会自动读取；不自动读的，手动贴进对话也能用。
