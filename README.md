@@ -23,6 +23,42 @@
 
 ---
 
+## 换设备：只需要这条链接
+
+新机器上什么都不用带，不用克隆整个仓库，一条命令即可。
+
+### dsh
+
+dsh 的查找链是：`$DSH_HOME/AGENTS.md` → 项目根 → 当前工作目录。
+放到 home 目录，**所有项目、所有工作目录全局生效**：
+
+```bash
+mkdir -p ~/.dsh
+curl -o ~/.dsh/AGENTS.md https://raw.githubusercontent.com/gehuhu/docx-for-ai-agents/main/AGENTS.md
+```
+
+> 不想全局生效的话，把 `AGENTS.md` 放进某个项目的根目录即可，只对该项目起作用。
+> 4 KB 常驻上下文，如果你经常做文档就全局装，偶尔做就按项目放。
+
+### Codex
+
+放进项目根目录，Codex 会自动加载：
+
+```bash
+curl -O https://raw.githubusercontent.com/gehuhu/docx-for-ai-agents/main/AGENTS.md
+```
+
+### Claude Code
+
+```bash
+git clone https://github.com/gehuhu/docx-for-ai-agents.git /tmp/docx-guide
+mkdir -p ~/.claude/skills
+cp -r /tmp/docx-guide/skill ~/.claude/skills/docx-handbook
+rm -rf /tmp/docx-guide
+```
+
+---
+
 ## 给 AI 助手用：三种接入方式
 
 内容只有一份，接入方式按工具选。**不要被工具绑死。**
