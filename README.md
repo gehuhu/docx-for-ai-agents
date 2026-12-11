@@ -23,6 +23,36 @@
 
 ---
 
+## 作为 AI 技能使用
+
+除了当手册读，这个仓库也以 **Claude Code 技能**形式提供：
+
+```
+skill/
+├── SKILL.md                    ← 触发条件 + 核心规则（约 3.5 KB）
+└── references/full-guide.md    ← 完整手册（约 14 KB，按需读取）
+```
+
+安装：
+
+```bash
+git clone https://github.com/gehuhu/docx-for-ai-agents.git
+mkdir -p ~/.claude/skills
+cp -r docx-for-ai-agents/skill ~/.claude/skills/docx-handbook
+```
+
+装好后，只要提到 docx、Word 文档、排版、格式转换、.doc 打不开、报告、简历导出
+之类的词，技能会自动加载 `SKILL.md`；遇到 `SKILL.md` 解决不了的问题，AI 再
+去读 `references/full-guide.md`。
+
+**为什么拆两层**：`SKILL.md` 每轮进上下文，必须短；细节放 `references/`，
+只在需要时读。这是技能设计的基本纪律——别把 14 KB 全塞进触发路径。
+
+> 其他 agent 框架如果没有 `skills/` 目录这一套，直接把 `SKILL.md` 的内容
+> 当作系统提示的一部分，或者按 `description` 里的触发词做路由即可。
+
+---
+
 ## 目录
 
 - [0. 先看这张表](#0-先看这张表)
